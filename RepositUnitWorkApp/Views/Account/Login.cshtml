@@ -1,0 +1,71 @@
+﻿@model RepositUnitWorkApp.Model.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Giriş Yap</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center" style="height:100vh;">
+            <div class="col-md-4">
+
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h4>Araç Kiralama Sistemi</h4>
+                        <small>Giriş Paneli</small>
+                    </div>
+
+                    <div class="card-body">
+                        <form method="post">
+                            <div asp-validation-summary="All" class="text-danger"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control" placeholder="Email adresinizi giriniz" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label">Şifre</label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Şifrenizi giriniz" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Giriş Yap
+                            </button>
+                        </form>
+
+                        <hr />
+
+                        <div class="text-center">
+                            <a asp-controller="Account" asp-action="Register">
+                                Yeni kullanıcı kaydı oluştur
+                            </a>
+                        </div>
+
+                        <div class="alert alert-info mt-3 mb-0">
+                            <strong>Admin:</strong> admin@gmail.com / 123456 <br />
+                            <strong>User:</strong> user@gmail.com / 123456
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

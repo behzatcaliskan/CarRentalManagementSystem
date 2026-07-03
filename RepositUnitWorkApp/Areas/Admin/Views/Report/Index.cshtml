@@ -1,0 +1,311 @@
+﻿@model RepositUnitWorkApp.Model.ViewModels.AdminReportViewModel
+
+@{
+    ViewData["Title"] = "Raporlama Paneli";
+
+    var totalRentalCount = Model.RecentRentals?.Count() ?? 0;
+    var availableVehicleCount = Model.AvailableVehicles?.Count() ?? 0;
+    var totalIncome = Model.VehicleIncomeReports?.Sum(x => x.TotalIncome) ?? 0;
+    var totalVehicleGroupCount = Model.VehicleTypeReports?.Count() ?? 0;
+}
+
+<div class="content-card mb-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h2 class="mb-1">Raporlama Paneli</h2>
+            <p class="text-muted mb-0">
+                Araç, kiralama, kullanıcı ve gelir raporlarını buradan takip edebilirsin.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-area="Admin"
+               asp-controller="Report"
+               asp-action="ExportRentalsToExcel"
+               class="btn btn-success">
+                Kiralamalar Excel
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Report"
+               asp-action="ExportRentalsToPdf"
+               class="btn btn-danger">
+                Kiralamalar PDF
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Report"
+               asp-action="ExportVehiclesToExcel"
+               class="btn btn-success">
+                Araçlar Excel
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Report"
+               asp-action="ExportVehiclesToPdf"
+               class="btn btn-danger">
+                Araçlar PDF
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Son Kiralama Kaydı</p>
+                <h3 class="mb-0">@totalRentalCount</h3>
+                <small class="text-muted">Son 10 kayıt üzerinden</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Müsait Araç</p>
+                <h3 class="mb-0">@availableVehicleCount</h3>
+                <small class="text-success">Kiralanabilir araçlar</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Toplam Gelir</p>
+                <h3 class="mb-0">@totalIncome ₺</h3>
+                <small class="text-muted">Araç bazlı gelir toplamı</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Araç Tipi Grubu</p>
+                <h3 class="mb-0">@totalVehicleGroupCount</h3>
+                <small class="text-muted">Kategori bazlı dağılım</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-8 mb-4">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Son Kiralamalar</h4>
+                    <p class="text-muted mb-0">En güncel kiralama işlemleri</p>
+                </div>
+                <span class="badge bg-primary">Joinli Rapor</span>
+            </div>
+
+            @if (Model.RecentRentals == null || !Model.RecentRentals.Any())
+            {
+                <div class="alert alert-warning">Kiralama kaydı bulunamadı.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Araç</th>
+                                <th>Kullanıcı</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rental in Model.RecentRentals)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@rental.Vehicle?.VehicleName</strong>
+                                        <br />
+                                        <small class="text-muted">@rental.StartDate.ToShortDateString() - @rental.EndDate.ToShortDateString()</small>
+                                    </td>
+
+                                    <td>@rental.AppUser?.FullName</td>
+
+                                    <td>@rental.CreatedDate.ToString("dd.MM.yyyy")</td>
+
+                                    <td>
+                                        @if (rental.Status == "Onaylandı")
+                                        {
+                                            <span class="badge bg-success">Onaylandı</span>
+                                        }
+                                        else if (rental.Status == "Tamamlandı")
+                                        {
+                                            <span class="badge bg-secondary">Tamamlandı</span>
+                                        }
+                                        else if (rental.Status == "İptal Edildi")
+                                        {
+                                            <span class="badge bg-danger">İptal Edildi</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Beklemede</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <strong>@rental.TotalPrice ₺</strong>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Araç Tipi Dağılımı</h4>
+                    <p class="text-muted mb-0">Kategori bazlı araç sayısı</p>
+                </div>
+                <span class="badge bg-dark">GroupBy</span>
+            </div>
+
+            @if (Model.VehicleTypeReports == null || !Model.VehicleTypeReports.Any())
+            {
+                <div class="alert alert-warning">Araç tipi raporu bulunamadı.</div>
+            }
+            else
+            {
+                foreach (var item in Model.VehicleTypeReports)
+                {
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div>
+                            <strong>@item.VehicleTypeName</strong>
+                            <br />
+                            <small class="text-muted">Araç tipi</small>
+                        </div>
+                        <span class="badge bg-primary fs-6">@item.VehicleCount</span>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Müsait Araçlar</h4>
+                    <p class="text-muted mb-0">Kiralamaya uygun araç listesi</p>
+                </div>
+                <span class="badge bg-success">Normal Sorgu</span>
+            </div>
+
+            @if (Model.AvailableVehicles == null || !Model.AvailableVehicles.Any())
+            {
+                <div class="alert alert-warning">Müsait araç bulunamadı.</div>
+            }
+            else
+            {
+                foreach (var vehicle in Model.AvailableVehicles.Take(8))
+                {
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div>
+                            <strong>@vehicle.VehicleName</strong>
+                            <br />
+                            <small class="text-muted">@vehicle.VehicleType?.TypeName - @vehicle.Gear</small>
+                        </div>
+                        <span class="badge bg-success">@vehicle.Price ₺</span>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Kullanıcı Kiralama Raporu</h4>
+                    <p class="text-muted mb-0">Kullanıcı bazlı kiralama tutarı</p>
+                </div>
+                <span class="badge bg-info text-dark">GroupBy</span>
+            </div>
+
+            @if (Model.UserRentalReports == null || !Model.UserRentalReports.Any())
+            {
+                <div class="alert alert-warning">Kullanıcı kiralama raporu bulunamadı.</div>
+            }
+            else
+            {
+                foreach (var item in Model.UserRentalReports)
+                {
+                    <div class="border-bottom py-3">
+                        <div class="d-flex justify-content-between">
+                            <strong>@item.FullName</strong>
+                            <span>@item.RentalCount adet</span>
+                        </div>
+                        <small class="text-muted">Toplam: @item.TotalPrice ₺</small>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Araç Bazlı Gelir</h4>
+                    <p class="text-muted mb-0">Araçların toplam kiralama geliri</p>
+                </div>
+                <span class="badge bg-warning text-dark">Gelir</span>
+            </div>
+
+            @if (Model.VehicleIncomeReports == null || !Model.VehicleIncomeReports.Any())
+            {
+                <div class="alert alert-warning">Araç gelir raporu bulunamadı.</div>
+            }
+            else
+            {
+                foreach (var item in Model.VehicleIncomeReports)
+                {
+                    <div class="border-bottom py-3">
+                        <div class="d-flex justify-content-between">
+                            <strong>@item.VehicleName</strong>
+                            <span>@item.TotalIncome ₺</span>
+                        </div>
+                        <small class="text-muted">@item.RentalCount adet kiralama</small>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+</div>

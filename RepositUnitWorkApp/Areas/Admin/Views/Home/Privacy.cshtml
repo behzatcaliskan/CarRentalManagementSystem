@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Gizlilik Politikası";
+}
+
+<div class="empty-page-card">
+
+    <h1>Gizlilik Politikası</h1>
+
+    <p>
+        Bu sayfa araç kiralama yönetim sisteminin gizlilik ve kullanım bilgilendirmesi için hazırlanmıştır.
+    </p>
+
+    <hr />
+
+    <div class="row mt-4">
+
+        <div class="col-md-6 mb-3">
+            <div class="p-3 border rounded">
+                <h5>Veri Güvenliği</h5>
+                <p>
+                    Sistemde araç, kullanıcı, kiralama ve mesaj bilgileri güvenli şekilde saklanır.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="p-3 border rounded">
+                <h5>İşlem Kayıtları</h5>
+                <p>
+                    Admin tarafından yapılan önemli işlemler loglanarak takip edilebilir hale getirilir.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="p-3 border rounded">
+                <h5>Raporlama</h5>
+                <p>
+                    Kiralama ve araç verileri PDF ve Excel formatında dışa aktarılabilir.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="p-3 border rounded">
+                <h5>Yetkilendirme</h5>
+                <p>
+                    Admin paneline sadece yetkili kullanıcıların erişmesi amaçlanmıştır.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+        Admin Paneline Dön
+    </a>
+
+</div>

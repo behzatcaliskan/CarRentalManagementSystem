@@ -1,0 +1,232 @@
+﻿@model RepositUnitWorkApp.Model.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="content-card mb-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h2 class="mb-1">Admin Dashboard</h2>
+            <p class="text-muted mb-0">
+                Araç, kiralama, kullanıcı ve mesaj özetlerini bu panelden takip edebilirsin.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Home"
+           asp-action="ClearDashboardCache"
+           class="btn btn-warning">
+            Cache Temizle
+        </a>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-primary text-primary">
+                🚗
+            </div>
+            <div>
+                <p>Toplam Araç</p>
+                <h3>@Model.VehicleCount</h3>
+                <span>Sistemde kayıtlı araç</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-success text-success">
+                ✅
+            </div>
+            <div>
+                <p>Müsait Araç</p>
+                <h3>@Model.AvailableVehicleCount</h3>
+                <span>Kiralamaya uygun</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-danger text-danger">
+                ⛔
+            </div>
+            <div>
+                <p>Müsait Olmayan</p>
+                <h3>@Model.NotAvailableVehicleCount</h3>
+                <span>Aktif kiralama / pasif</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-dark text-dark">
+                🧩
+            </div>
+            <div>
+                <p>Araç Tipi</p>
+                <h3>@Model.VehicleTypeCount</h3>
+                <span>Kategori sayısı</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-warning text-warning">
+                ⏳
+            </div>
+            <div>
+                <p>Bekleyen Kiralama</p>
+                <h3>@Model.PendingRentalCount</h3>
+                <span>Onay bekleyen kayıt</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-info text-info">
+                👍
+            </div>
+            <div>
+                <p>Onaylanan</p>
+                <h3>@Model.ApprovedRentalCount</h3>
+                <span>Aktif onaylı kiralama</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-secondary text-secondary">
+                🏁
+            </div>
+            <div>
+                <p>Tamamlanan</p>
+                <h3>@Model.CompletedRentalCount</h3>
+                <span>Tamamlanan işlemler</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="dashboard-card">
+            <div class="dashboard-icon bg-soft-danger text-danger">
+                ❌
+            </div>
+            <div>
+                <p>İptal Edilen</p>
+                <h3>@Model.CancelledRentalCount</h3>
+                <span>İptal edilen kiralama</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+            <div class="mini-report-header">
+                <div>
+                    <h5>Toplam Kullanıcı</h5>
+                    <p>Kayıtlı sistem kullanıcıları</p>
+                </div>
+                <span>👤</span>
+            </div>
+
+            <h2 class="report-number">@Model.UserCount</h2>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+            <div class="mini-report-header">
+                <div>
+                    <h5>Toplam Mesaj</h5>
+                    <p>Kullanıcı iletişim talepleri</p>
+                </div>
+                <span>✉️</span>
+            </div>
+
+            <h2 class="report-number">@Model.MessageCount</h2>
+
+            @if (Model.UnreadMessageCount > 0)
+            {
+                <span class="badge bg-warning text-dark">
+                    @Model.UnreadMessageCount okunmamış mesaj
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-success">
+                    Okunmamış mesaj yok
+                </span>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="content-card h-100">
+            <div class="mini-report-header">
+                <div>
+                    <h5>Toplam Gelir</h5>
+                    <p>Onaylanan ve tamamlanan kiralamalar</p>
+                </div>
+                <span>₺</span>
+            </div>
+
+            <h2 class="report-number">@Model.TotalRentalIncome ₺</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="content-card">
+    <h4 class="mb-3">Hızlı Yönetim</h4>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <a asp-area="Admin" asp-controller="Vehicle" asp-action="Index" class="quick-link-card">
+                <strong>Araçları Yönet</strong>
+                <span>Araç ekle, güncelle, sil</span>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a asp-area="Admin" asp-controller="Rental" asp-action="Index" class="quick-link-card">
+                <strong>Kiralamalar</strong>
+                <span>Kiralama taleplerini takip et</span>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a asp-area="Admin" asp-controller="Message" asp-action="Index" class="quick-link-card">
+                <strong>Mesajlar</strong>
+                <span>Kullanıcı mesajlarını görüntüle</span>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a asp-area="Admin" asp-controller="Report" asp-action="Index" class="quick-link-card">
+                <strong>Raporlar</strong>
+                <span>PDF ve Excel çıktı al</span>
+            </a>
+        </div>
+
+    </div>
+</div>

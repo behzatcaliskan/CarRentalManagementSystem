@@ -1,0 +1,67 @@
+﻿@model IEnumerable<RepositUnitWorkApp.Model.Rental>
+
+<div class="container">
+    <div class="row mb-3">
+        <div class="col-6">
+            <h2>Kiralama Listesi</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-area="Admin" asp-controller="Rental" asp-action="Upsert" class="btn btn-primary">
+                Yeni Kiralama Ekle
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Araç</th>
+                <th>Kullanıcı</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Toplam Fiyat</th>
+                <th>Durum</th>
+                <th style="width:180px">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rental in Model)
+            {
+                <tr>
+                    <td>@rental.Vehicle?.VehicleName</td>
+                    <td>@rental.AppUser?.FullName</td>
+                    <td>@rental.StartDate.ToShortDateString()</td>
+                    <td>@rental.EndDate.ToShortDateString()</td>
+                    <td>@rental.TotalPrice ₺</td>
+                    <td>
+                        @if (rental.Status == "Onaylandı")
+                        {
+                            <span class="badge bg-success">@rental.Status</span>
+                        }
+                        else if (rental.Status == "İptal Edildi")
+                        {
+                            <span class="badge bg-danger">@rental.Status</span>
+                        }
+                        else if (rental.Status == "Tamamlandı")
+                        {
+                            <span class="badge bg-secondary">@rental.Status</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@rental.Status</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="Rental" asp-action="Upsert" asp-route-id="@rental.Id" class="btn btn-sm btn-primary">
+                            Güncelle
+                        </a>
+
+                        <a asp-area="Admin" asp-controller="Rental" asp-action="Delete" asp-route-id="@rental.Id" class="btn btn-sm btn-danger">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

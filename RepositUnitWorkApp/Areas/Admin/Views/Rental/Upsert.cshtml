@@ -1,0 +1,63 @@
+﻿@model RepositUnitWorkApp.Model.ViewModels.RentalViewModel
+
+<h2>Kiralama @(Model.Rental.Id <= 0 ? "Ekleme" : "Güncelleme")</h2>
+
+<form method="post">
+    <input asp-for="Rental.Id" type="hidden" />
+    <input asp-for="Rental.CreatedDate" type="hidden" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="row my-2">
+        <label asp-for="Rental.VehicleId">Araç</label>
+        <select asp-for="Rental.VehicleId" asp-items="@Model.VehicleList" class="form-control">
+            <option disabled selected>-- Araç seçiniz --</option>
+        </select>
+    </div>
+
+    <div class="row my-2">
+        <label asp-for="Rental.AppUserId">Kullanıcı</label>
+        <select asp-for="Rental.AppUserId" asp-items="@Model.UserList" class="form-control">
+            <option disabled selected>-- Kullanıcı seçiniz --</option>
+        </select>
+    </div>
+
+    <div class="row my-2">
+        <label asp-for="Rental.StartDate">Başlangıç Tarihi</label>
+        <input asp-for="Rental.StartDate" type="date" class="form-control" />
+    </div>
+
+    <div class="row my-2">
+        <label asp-for="Rental.EndDate">Bitiş Tarihi</label>
+        <input asp-for="Rental.EndDate" type="date" class="form-control" />
+    </div>
+
+    <div class="row my-2">
+        <label asp-for="Rental.Status">Durum</label>
+        <select asp-for="Rental.Status" asp-items="@Model.StatusList" class="form-control">
+            <option disabled selected>-- Durum seçiniz --</option>
+        </select>
+    </div>
+
+    @if (Model.Rental.Id > 0)
+    {
+        <div class="row my-2">
+            <label asp-for="Rental.TotalPrice">Toplam Fiyat</label>
+            <input asp-for="Rental.TotalPrice" class="form-control" readonly />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">
+        @(Model.Rental.Id <= 0 ? "Kaydet" : "Güncelle")
+    </button>
+
+    <a asp-area="Admin" asp-controller="Rental" asp-action="Index" class="btn btn-secondary">
+        Listeye Dön
+    </a>
+</form>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

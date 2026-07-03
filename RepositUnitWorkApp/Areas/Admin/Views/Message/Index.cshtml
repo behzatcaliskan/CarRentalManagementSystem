@@ -1,0 +1,77 @@
+﻿@model IEnumerable<RepositUnitWorkApp.Model.Message>
+
+<div class="container-fluid">
+
+    <div class="row mb-3">
+        <div class="col-6">
+            <h2>Mesajlar</h2>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>Email</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th style="width:220px">İşlemler</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var message in Model)
+            {
+                <tr>
+                    <td>@message.FullName</td>
+                    <td>@message.Email</td>
+                    <td>@message.Subject</td>
+                    <td>@message.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+
+                    <td>
+                        @if (message.IsRead)
+                        {
+                            <span class="badge bg-success">Okundu</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Yeni Mesaj</span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-area="Admin"
+                           asp-controller="Message"
+                           asp-action="Details"
+                           asp-route-id="@message.Id"
+                           class="btn btn-sm btn-primary">
+                            Detay
+                        </a>
+
+                        @if (!message.IsRead)
+                        {
+                            <a asp-area="Admin"
+                               asp-controller="Message"
+                               asp-action="MarkAsRead"
+                               asp-route-id="@message.Id"
+                               class="btn btn-sm btn-success">
+                                Okundu Yap
+                            </a>
+                        }
+
+                        <a asp-area="Admin"
+                           asp-controller="Message"
+                           asp-action="Delete"
+                           asp-route-id="@message.Id"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bu mesajı silmek istiyor musunuz?');">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

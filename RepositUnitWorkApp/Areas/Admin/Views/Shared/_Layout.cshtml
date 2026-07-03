@@ -1,0 +1,156 @@
+@using Microsoft.AspNetCore.Http
+
+@{
+    var fullName = Context.Session.GetString("FullName") ?? "Admin Kullanıcı";
+    var email = Context.Session.GetString("Email") ?? "admin@gmail.com";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    string ActiveMenu(string controllerName)
+    {
+        return currentController == controllerName ? "active" : "";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Araç Kiralama Admin</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admin-panel.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                Araç Kiralama
+                <small>Admin Yönetim Paneli</small>
+            </div>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a class="@ActiveMenu("Home")"
+                       asp-area="Admin"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        🏠 Ana Sayfa
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("VehicleType")"
+                       asp-area="Admin"
+                       asp-controller="VehicleType"
+                       asp-action="Index">
+                        🚘 Araç Tipleri
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("Vehicle")"
+                       asp-area="Admin"
+                       asp-controller="Vehicle"
+                       asp-action="Index">
+                        🚗 Araçlar
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("Rental")"
+                       asp-area="Admin"
+                       asp-controller="Rental"
+                       asp-action="Index">
+                        📅 Kiralamalar
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("Message")"
+                       asp-area="Admin"
+                       asp-controller="Message"
+                       asp-action="Index">
+                        ✉️ Mesajlar
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("Report")"
+                       asp-area="Admin"
+                       asp-controller="Report"
+                       asp-action="Index">
+                        📊 Raporlar
+                    </a>
+                </li>
+
+                <li>
+                    <a class="@ActiveMenu("Log")"
+                       asp-area="Admin"
+                       asp-controller="Log"
+                       asp-action="Index">
+                        🧾 Loglar
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-footer">
+                <ul class="sidebar-menu">
+                    <li>
+                        <a class="logout-link"
+                           asp-area=""
+                           asp-controller="Account"
+                           asp-action="Logout">
+                            🚪 Çıkış Yap
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div>
+                    <h1 class="page-title">
+                        Yönetim Paneli
+                    </h1>
+                </div>
+
+                <div class="admin-user-box">
+                    <div class="admin-avatar">
+                        @fullName.Substring(0, 1).ToUpper()
+                    </div>
+
+                    <div class="admin-user-text">
+                        <strong>@fullName</strong>
+                        <span>@email</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <section class="admin-content">
+                @RenderBody()
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+﻿@model RepositUnitWorkApp.Model.Message
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Mesaj Detayı</h2>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            @Model.Subject
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Ad Soyad:</strong> @Model.FullName
+            </p>
+
+            <p>
+                <strong>Email:</strong> @Model.Email
+            </p>
+
+            <p>
+                <strong>Tarih:</strong> @Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Durum:</strong>
+                @if (Model.IsRead)
+                {
+                    <span class="badge bg-success">Okundu</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Yeni Mesaj</span>
+                }
+            </p>
+
+            <hr />
+
+            <h5>Mesaj İçeriği</h5>
+
+            <div class="border rounded p-3 bg-light">
+                @Model.Content
+            </div>
+
+            <div class="mt-4">
+                <a asp-area="Admin"
+                   asp-controller="Message"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Listeye Dön
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Message"
+                   asp-action="Delete"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-danger"
+                   onclick="return confirm('Bu mesajı silmek istiyor musunuz?');">
+                    Sil
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
